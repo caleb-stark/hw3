@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <% if(characters.length > 0){ %>
+    <div class="grid">
+      <% characters.forEach(character => { %>
+        <article class="card">
+          <img class="thumb" src="<%= character.image %>" alt="<%= character.name %>">
+          <h4><%= character.name %></h4>
+          <p><strong>Species:</strong> <%= character.species %></p>
+          <p><strong>Status:</strong> <%= character.status %></p>
+          <p><strong>Location:</strong> <%= character.location.name %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% }else{ %>
+    <div class="card">
+      <p>No characters found.</p>
+    </div>
+  <% } %>
+</section>
+
+<div class="pager">
+  <% if(info.prev){ %>
+    <a href="/characters?page=<%= page - 1 %>">Previous</a>
+  <% } %>
+  <% if(info.next){ %>
+    <a href="/characters?page=<%= page + 1 %>">Next</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

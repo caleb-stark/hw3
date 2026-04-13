@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="section-title">
+    <h3>Characters</h3>
+  </div>
+  <div class="grid">
+    <% characters.forEach(character => { %>
+      <article class="card">
+        <img class="thumb" src="<%= character.image %>" alt="<%= character.name %>">
+        <h4><%= character.name %></h4>
+        <p><strong>Species:</strong> <%= character.species %></p>
+        <p><strong>Status:</strong> <%= character.status %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h3>Episodes</h3>
+  </div>
+  <div class="grid">
+    <% episodes.forEach(episode => { %>
+      <article class="card">
+        <h4><%= episode.name %></h4>
+        <p><strong>Code:</strong> <%= episode.episode %></p>
+        <p><strong>Air date:</strong> <%= episode.air_date %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h3>Locations</h3>
+  </div>
+  <div class="grid">
+    <% locations.forEach(location => { %>
+      <article class="card">
+        <h4><%= location.name %></h4>
+        <p><strong>Type:</strong> <%= location.type %></p>
+        <p><strong>Dimension:</strong> <%= location.dimension %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

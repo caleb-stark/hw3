@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <% if(locations.length > 0){ %>
+    <div class="grid">
+      <% locations.forEach(location => { %>
+        <article class="card">
+          <h4><%= location.name %></h4>
+          <p><strong>Type:</strong> <%= location.type %></p>
+          <p><strong>Dimension:</strong> <%= location.dimension %></p>
+          <p><strong>Residents:</strong> <%= location.residents.length %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% }else{ %>
+    <div class="card">
+      <p>No locations found.</p>
+    </div>
+  <% } %>
+</section>
+
+<div class="pager">
+  <% if(info.prev){ %>
+    <a href="/locations?page=<%= page - 1 %>">Previous</a>
+  <% } %>
+  <% if(info.next){ %>
+    <a href="/locations?page=<%= page + 1 %>">Next</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <% if(episodes.length > 0){ %>
+    <div class="grid">
+      <% episodes.forEach(episode => { %>
+        <article class="card">
+          <h4><%= episode.name %></h4>
+          <p><strong>Episode:</strong> <%= episode.episode %></p>
+          <p><strong>Air date:</strong> <%= episode.air_date %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% }else{ %>
+    <div class="card">
+      <p>No episodes found.</p>
+    </div>
+  <% } %>
+</section>
+
+<div class="pager">
+  <% if(info.prev){ %>
+    <a href="/episodes?page=<%= page - 1 %>">Previous</a>
+  <% } %>
+  <% if(info.next){ %>
+    <a href="/episodes?page=<%= page + 1 %>">Next</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

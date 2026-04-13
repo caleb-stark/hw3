@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <form class="form" action="/search" method="GET">
+    <label for="name">Character name</label>
+    <input id="name" name="name" type="text" value="<%= name %>">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<% if(characters !== null){ %>
+  <section class="section">
+    <div class="section-title">
+      <h3>Search Results</h3>
+    </div>
+    <% if(characters.length > 0){ %>
+      <div class="grid">
+        <% characters.forEach(character => { %>
+          <article class="card">
+            <img class="thumb" src="<%= character.image %>" alt="<%= character.name %>">
+            <h4><%= character.name %></h4>
+            <p><strong>Species:</strong> <%= character.species %></p>
+            <p><strong>Status:</strong> <%= character.status %></p>
+            <p><strong>Origin:</strong> <%= character.origin.name %></p>
+          </article>
+        <% }) %>
+      </div>
+    <% }else{ %>
+      <div class="card">
+        <p>No characters found for that name.</p>
+      </div>
+    <% } %>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

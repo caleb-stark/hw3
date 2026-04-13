@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="section-title">
+    <h3>Traveler List</h3>
+  </div>
+  <div class="grid">
+    <% travelers.forEach(traveler => { %>
+      <article class="card">
+        <h4><%= traveler.name %></h4>
+        <p><strong>Home world:</strong> <%= traveler.planet %></p>
+        <p><strong>Job:</strong> <%= traveler.job %></p>
+        <p><strong>Portal code:</strong> <%= traveler.code %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
